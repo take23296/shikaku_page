@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>すきまFP｜FP2級 過去問演習</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f2f6f6;color:#17334a;font:16px/1.65 system-ui,sans-serif}
+main{max-width:680px;margin:auto;padding:20px 16px 46px}
+header,nav,.row,button{display:flex;align-items:center;gap:10px}
+header{font-size:21px;font-weight:850;margin-bottom:18px}
+small,footer{font-size:13px;color:#53697a;font-weight:500}
+header small{margin-left:auto}
+.banner{position:relative;overflow:hidden;background:#15384d;color:white;padding:22px;border-radius:20px}
+.banner svg{position:absolute;right:0;bottom:0;width:39%;max-height:100%}
+h1{font-size:clamp(21px,5vw,29px);margin:2px 0;position:relative}
+.banner b{color:#92ebd7;font-size:13px;letter-spacing:1px}
+nav{margin:18px 0;background:#e0e9ea;border-radius:15px;padding:5px;gap:4px}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;min-height:48px;border-radius:11px;justify-content:center;font-weight:700;touch-action:manipulation}
+nav button{flex:1}
+nav [aria-pressed=true]{background:white;color:#006b60;box-shadow:0 2px 5px #16334a18}
+section{background:white;padding:clamp(15px,4vw,28px);border-radius:20px;box-shadow:0 4px 20px #18394a09}
+.row{justify-content:space-between;font-size:14px}
+.tag{background:#def5ef;color:#00695b;padding:3px 10px;border-radius:8px}
+.track{display:flex;gap:5px;margin:14px 0}
+.track i{flex:1;height:5px;border-radius:4px;background:#e7eeee}
+.track .done{background:#108275}
+h2{font-size:clamp(17px,4vw,20px);line-height:1.65;margin:6px 0 18px}
+.choice{width:100%;text-align:left;justify-content:start;font-weight:500;padding:12px;border:1.5px solid #d6e1e5;margin:10px 0;line-height:1.5}
+.choice b{display:grid;place-items:center;flex:none;width:30px;height:30px;background:#edf2f5;border-radius:9px;font-size:14px}
+.choice[aria-pressed=true],.good{border-color:#00786a;background:#ecfaf6;color:#006053}
+.choice[aria-pressed=true] b,.primary,.good b{background:#007568;color:white}
+.choice.bad{background:#fff3eb;border-color:#bd471c;color:#963e1a}
+.choice.bad b{background:#ac421e;color:white}
+.primary{width:100%;margin-top:18px;padding:12px}
+button:disabled{cursor:default;opacity:1}
+.primary:disabled{background:#e3eaed;color:#53697a}
+aside{padding:15px;border-radius:12px;background:#e9f8f3;margin-top:18px}
+aside.bad{background:#fff3ea}
+aside strong{display:block;font-size:19px}
+footer{margin:18px 6px}
+.center{text-align:center}
+:focus-visible{outline:3px solid #de9025;outline-offset:2px}
+</style>
+<main>
+<header><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="10" fill="#007568"/><path fill="white" d="M6 9q6 0 10 3v14q-4-3-10-3zm22 0q-6 0-10 3v14q4-3 10-3z"/></svg>すきまFP<small>2025年1月試験</small></header>
+<div class="banner">
+<svg viewBox="0 0 210 120" aria-hidden="true">
+<circle cx="137" cy="54" r="32" fill="#ffca71"/>
+<path fill="#539c9a" d="M0 120Q70 65 120 73T230 41V130Z"/>
+<path fill="#8ddfc7" d="M45 121Q153 97 211 66V121Z"/>
+<path fill="#ffecb8" d="M94 120Q161 93 144 89T175 78Q143 85 154 88T137 120Z"/>
+<path stroke="white" fill="none" stroke-width="2" d="M56 43q7-2 11 5 3-9 11-10M77 26q5-1 8 3 3-6 8-6"/>
+</svg>
+<b>1回 5問</b><h1>FP2級 過去問演習</h1>
+</div>
+<nav aria-label="試験区分"><button>学科</button><button>実技</button></nav>
+<section id="quiz"></section>
+<footer id="source"></footer>
+</main>
+<script>
+const bank=[
+[
+[1,"FPの業務","関連資格や登録を持たないFPが行える業務はどれですか？",["老齢年金の繰上げ・繰下げによる受給見込額の試算と説明","顧客のふるさと納税に関する確定申告書の作成代行","個別株の売買タイミングの有償助言を業として行う","報酬を得て顧客の代理で遺産分割交渉を行う"],0,"受給見込額の試算や制度の説明はFPも行えます。申告書の作成代行、投資助言業、法律交渉の代理には、それぞれ資格や登録が必要です。"],
+[2,"健康保険","協会けんぽについて、誤っているものはどれですか？",["一般保険料率は都道府県別で、介護保険料率は全国一律","差額ベッド代や入院時の食事代は高額療養費の対象外","要件を満たせば退職後最長2年間は任意継続できる","共働きで夫婦とも被保険者なら、妻の出産で夫婦の双方に出産関連の一時金が出る"],3,"妻自身が被保険者なら妻に出産育児一時金が支給されます。夫の被扶養者ではないため、夫に家族出産育児一時金は支給されません。"],
+[3,"雇用保険","雇用保険について、正しいものはどれですか？",["65歳以上で2事業所の週所定労働時間が各5時間以上20時間未満、合計20時間以上なら、要件を満たし申し出ることで加入できる","雇用保険二事業の保険料は労使折半","一般の受給資格者の算定基礎期間が20年以上なら基本手当は原則120日分","休業中に賃金がない場合、育児休業給付金の給付率は一律40％"],0,"マルチジョブホルダー制度では2事業所の時間を合算できます。二事業は事業主負担、設問の基本手当は150日分、育児休業給付率は原則最初の180日が67％、以降50％です。"],
+[4,"公的年金","老齢厚生年金の繰下げについて、正しいものはどれですか？",["増額率は1カ月につき0.5％","受給権取得時に遺族厚生年金の受給権があれば繰下げできない","老齢基礎年金も同時に繰り下げる必要がある","加給年金額も増額対象になる"],1,"試験基準日では遺族厚生年金の受給権がある場合、設問の繰下げはできません。増額率は月0.7％で、基礎年金とは別に選択でき、加給年金額は増額対象外です。"],
+[5,"企業年金","企業型確定拠出年金（DC）の導入について、正しいものはどれですか？",["企業型年金規約の承認者は都道府県知事","退職一時金制度を廃止して資産を移す場合、単年度で一括移換できる","確定給付企業年金から資産を移すと、60歳到達日の前日が属する月以前の加入期間はDCの通算加入者等期間に算入される","企業規模の拡大で中退共を脱退した場合、企業型DCへの資産移換は一切できない"],2,"確定給付企業年金から移した資産に対応する加入期間は、設問の年齢条件の範囲で通算します。規約は厚生労働大臣の承認が必要です。"]
+],[
+[1,"関連法規","弁護士登録のないFPが、依頼を受けて公正証書遺言の証人になり、適正な報酬を受け取りました。遺言者や公証人と利害関係のない成年者です。この行為は適切ですか？",["○ 適切","× 不適切"],0,"証人になるために弁護士資格は不要です。未成年者、推定相続人や受遺者、その配偶者・直系血族などの欠格事由に該当しないことが必要です。","ウ"],
+[2,"情報管理","個人情報保護法と著作権法について、正しいものはどれですか？",["ランサムウェアで個人データが復元不能でも漏えいが不明なら報告不要","通常のメールアドレス300件をBCCの代わりにCCで誤送信しただけなら、個人情報保護委員会への報告義務はない","自分が載った新聞記事は講演会で自由に複製配布できる","出典と著作者名を示せば引用部分を区別しなくてよい"],1,"ほかの報告要件に該当しなければ、人数による報告義務は1,000人を超える場合です。不正目的の攻撃によるデータの毀損は、漏えいが不明でも報告対象です。"],
+[4,"投資信託","分配前の個別元本は18,540円、基準価額は18,670円。350円を分配し基準価額が18,320円になりました。普通分配金と分配後の個別元本の組み合わせは？",["130円 ／ 18,320円","220円 ／ 18,410円","350円 ／ 18,190円","350円 ／ 18,320円"],0,"元本を割り込む18,540 − 18,320 ＝ 220円が元本払戻金です。普通分配金は350 − 220 ＝ 130円。個別元本は220円減って18,320円です。"],
+[7,"不動産","第一種住居地域の土地150㎡が幅員5mと4mの市道に接しています。指定容積率300％、法定乗数4/10の場合、延べ面積の上限は？ ほかの制限は考慮しません。",["240㎡","270㎡","300㎡","450㎡"],2,"広い側の道路を使うため、道路幅による容積率は5 × 0.4 ＝ 200％。指定の300％より小さい200％を適用し、150㎡ × 2 ＝ 300㎡です。"],
+[8,"不動産投資","取得総額1,600万円のマンションで、家賃は月7万円。管理費等は月2万円、保険料と税金は年計5万円です。表面利回りと実質利回りの順で正しい組み合わせは？（小数第3位を四捨五入）",["3.75％ ／ 3.44％","3.75％ ／ 3.69％","5.25％ ／ 3.44％","5.25％ ／ 3.69％"],2,"年間家賃は84万円、年間経費は24 ＋ 5 ＝ 29万円。表面利回りは84 ÷ 1,600 ＝ 5.25％、実質利回りは55 ÷ 1,600 ≒ 3.44％です。"]
+]]
+const quiz=document.querySelector('#quiz'), tabs=[...document.querySelectorAll('nav button')]
+const start=list=>({list,index:0,pick:-1,locked:false,miss:[]})
+const sessions=bank.map(start)
+let mode=0
+tabs.forEach((btn,i)=>btn.onclick=()=>{mode=i;render()})
+function render(){
+  tabs.forEach((btn,i)=>btn.setAttribute('aria-pressed',i===mode))
+  document.querySelector('#source').textContent='出典：日本FP協会 2級ファイナンシャル・プランニング技能検定 '+(mode?'実技試験（資産設計提案業務）':'学科試験')+' 2025年1月の問題を加工して作成。法令基準日は2024年10月1日。解説は独自作成。'
+  const s=sessions[mode], n=s.list.length
+  if(s.index===n){
+    const score=n-s.miss.length
+    quiz.innerHTML='<div class="center"><b>演習結果</b><h2>'+n+'問中 '+score+'問正解（正答率 '+Math.round(score/n*100)+'％）</h2>'+(s.miss.length?'<button class="primary" id="retry">間違えた問題に再挑戦</button>':'全問正解です！')+'<button class="primary" id="again">全5問をもう一度</button></div>'
+    if(s.miss.length)quiz.querySelector('#retry').onclick=()=>restart(s.miss)
+    quiz.querySelector('#again').onclick=()=>restart(bank[mode])
+    return
+  }
+  const [id,topic,title,options,answer,why,part]=s.list[s.index]
+  const ok=s.pick===answer
+  quiz.innerHTML='<div class="row"><b class="tag">'+topic+'</b><b>'+(s.index+1)+' / '+n+' 問</b></div>'+
+    '<div class="track">'+s.list.map((_,i)=>'<i class="'+(i<=s.index?'done':'')+'"></i>').join('')+'</div>'+
+    '<small>'+tabs[mode].textContent+'　問'+id+(part?'（'+part+'）':'')+'</small><h2>'+title+'</h2>'+
+    options.map((label,i)=>'<button class="choice '+(s.locked?(i===answer?'good':i===s.pick?'bad':''):'')+'" aria-pressed="'+(i===s.pick)+'" '+(s.locked?'disabled':'')+'><b>'+(i+1)+'</b>'+label+'</button>').join('')+
+    (s.locked?'<aside tabindex="-1" class="'+(ok?'':'bad')+'"><strong>'+(ok?'正解！':'不正解')+'　正答は '+(answer+1)+' 番</strong>'+why+'</aside>':'')+
+    '<button class="primary" '+(s.pick<0?'disabled':'')+'>'+(s.locked?(s.index===n-1?'結果を見る':'次の問題へ'):'解答する')+'</button>'
+  const next=quiz.querySelector('.primary')
+  const choices=quiz.querySelectorAll('.choice')
+  choices.forEach((btn,i)=>btn.onclick=()=>{
+    if(s.locked)return
+    s.pick=i
+    choices.forEach((b,j)=>b.setAttribute('aria-pressed',i===j))
+    next.disabled=false
+  })
+  next.onclick=()=>{
+    if(!s.locked){
+      s.locked=true
+      if(s.pick!==answer)s.miss.push(s.list[s.index])
+      render()
+      const result=quiz.querySelector('aside')
+      result.focus({preventScroll:true})
+      quiz.querySelector('.primary').scrollIntoView({block:'nearest'})
+    }else{
+      s.index++
+      s.pick=-1
+      s.locked=false
+      render()
+      quiz.scrollIntoView({block:'start'})
+    }
+  }
+}
+function restart(list){
+  sessions[mode]=start(list)
+  render()
+  quiz.scrollIntoView({block:'start'})
+}
+render()
+</script>
+</html>
