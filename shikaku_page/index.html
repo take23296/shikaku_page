@@ -388,6 +388,7 @@ function button(parent,label,action){
 }
 function selectMode(i){
   mode=i
+  document.title=(i===2?'ITパスポート':'FP2級')+' 過去問演習｜すきま学習'
   const it=i===2
   if(!it)lastFP=i
   $('fp').hidden=$('jafp').hidden=it
@@ -607,10 +608,23 @@ $('next').onclick=()=>{
     screen('end')
   }
 }
+function openExam(){
+  const hash=location.hash.slice(1).toLowerCase()
+  const exam=['it','fp'].includes(hash)?hash:new URLSearchParams(location.search).get('exam')
+  selectMode(exam==='it'?2:lastFP)
+  screen('home')
+}
 exams.forEach((b,j)=>b.onclick=()=>{
   selectMode(j===1?2:lastFP)
-  if(location.protocol.startsWith('http'))history.replaceState(null,'',j?'#it':'#fp')
+  if(location.protocol.startsWith('http')){
+    const url=new URL(location.href)
+    const exam=j?'it':'fp'
+    url.searchParams.set('exam',exam)
+    url.hash=exam
+    history.replaceState(null,'',url)
+  }
 })
-selectMode(location.hash==='#it'?2:0)
+window.addEventListener('hashchange',openExam)
+openExam()
 </script>
 </html>
